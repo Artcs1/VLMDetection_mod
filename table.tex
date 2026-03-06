@@ -1,0 +1,51 @@
+\begin{table*}[h!]
+    \centering
+    \footnotesize
+    \caption{Fine-grained performance comparison on dataset for whole video and single frame evaluation. Model combination indicates the backbone family, number of parameters, and modality. Method indicates the processing approach. Precision, Recall, and AP are reported for each evaluation setting. Our approach uses metadata (+metadata) for zero-shot evaluation.}
+    \vspace{-0.3cm}
+    \resizebox{0.9\linewidth}{!}{
+    \begin{tabular}{llllccccccc}
+    \toprule
+        & \multirow{2}{*}{Model} &  & \multirow{2}{*}{Method}
+        & \multicolumn{3}{c}{\textbf{Single Frame}}
+        & \multicolumn{3}{c}{\textbf{Video}} \\
+        \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+        & & & & Precision & Recall & AP & Precision & Recall & AP \\
+    \midrule
+        \multirow{4}{*}{\rotatebox{90}{Cosmos-Reason2}} & \multirow{2}{*}{2B} & \multirow{1}{*}{VLM} & + metadata & 25.88 & 12.77 & 17.05 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 26.56 & 14.07 & 18.37 & - & - & - \\
+        \cmidrule(lr){3-10}
+         & \multirow{2}{*}{8B} & \multirow{1}{*}{VLM} & + metadata & 11.22 & 5.41 & 7.3 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 11.75 & 6.61 & 8.45 & - & - & - \\
+        \multirow{8}{*}{\rotatebox{90}{Qwen2.5}} & \multirow{2}{*}{3B} & \multirow{1}{*}{VLM} & + metadata & 26.81 & 29.27 & \textbf{27.98} & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 23.09 & \textbf{30.58} & 26.3 & - & - & - \\
+        \cmidrule(lr){3-10}
+         & \multirow{2}{*}{7B} & \multirow{1}{*}{VLM} & + metadata & \textbf{28.2} & 26.98 & 27.57 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 17.23 & 15.5 & 16.31 & - & - & - \\
+        \cmidrule(lr){3-10}
+         & \multirow{2}{*}{32B} & \multirow{1}{*}{VLM} & + metadata & 14.35 & 13.69 & 14.01 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 17.5 & 21.74 & 19.38 & - & - & - \\
+        \cmidrule(lr){3-10}
+         & \multirow{2}{*}{72B} & \multirow{1}{*}{VLM} & + metadata & 21.0 & 22.25 & 21.6 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 15.01 & 18.98 & 16.75 & - & - & - \\
+        \multirow{4}{*}{\rotatebox{90}{Qwen3}} & \multirow{2}{*}{4B} & \multirow{1}{*}{VLM} & + metadata & 13.93 & 8.43 & 10.5 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 13.65 & 11.77 & 12.63 & - & - & - \\
+        \cmidrule(lr){3-10}
+         & \multirow{2}{*}{30B} & \multirow{1}{*}{VLM} & + metadata & 13.73 & 12.45 & 13.06 & - & - & - \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 17.92 & 16.29 & 17.03 & - & - & - \\
+        \multirow{2}{*}{\rotatebox{90}{Unknown}} & \multirow{2}{*}{Unknown} & \multirow{1}{*}{VLM} & + metadata & 22.75 & 25.67 & 24.09 & \textbf{22.75} & \textbf{25.67} & \textbf{24.09} \\
+        \addlinespace
+         &  & \multirow{1}{*}{LLM} & + metadata & 19.28 & 22.72 & 20.83 & - & - & - \\
+    \bottomrule
+    \end{tabular}
+    }
+    \label{table:results_merged}
+\end{table*}
